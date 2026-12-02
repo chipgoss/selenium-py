@@ -5,6 +5,7 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from pages.login_page import LoginPage
+from selenium.webdriver.support import expected_conditions as EC
 
 
 def test_login(driver):
@@ -18,7 +19,7 @@ def test_login(driver):
     page.enter_pass("SuperSecretPassword!")  # ← missing
     page.click_submit()
 
-    time.sleep(3)                  # Wait for results to load
+    page.wait.until(EC.url_contains("secure"))  # Wait until the URL contains "secure"
 
     #actual_title = driver.title.lower()
     logged_in_url = driver.current_url.lower()
