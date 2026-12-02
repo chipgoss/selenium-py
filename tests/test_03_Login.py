@@ -19,7 +19,6 @@ def test_login(driver):
     page.enter_pass("SuperSecretPassword!")  # ← missing
     page.click_submit()
 
-    #time.sleep(3)                  # Wait for results to load
     page.wait.until(EC.url_contains("secure"))  # Wait until the URL contains "secure"
 
     #actual_title = driver.title.lower()
