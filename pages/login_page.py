@@ -24,16 +24,16 @@ class LoginPage:
 
     def is_title_matches(self):
         actual_title = self.get_title().strip()
-        expected = "The Internet"
+        expected = self.PAGE_TITLE
         return expected in actual_title   # more flexible check
 
     def enter_user(self, username):
-        user = self.wait.until(EC.element_to_be_clickable((By.ID, self.USERNAME)))
+        user = self.wait.until(EC.element_to_be_clickable(self.USERNAME))
         user.clear()
         user.send_keys(username)
 
     def enter_pass(self, password):
-        pass_box = self.wait.until(EC.element_to_be_clickable((By.ID, self.PASSWORD)))
+        pass_box = self.wait.until(EC.element_to_be_clickable(self.PASSWORD))
         pass_box.clear()
         pass_box.send_keys(password)
 
