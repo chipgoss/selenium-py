@@ -15,7 +15,6 @@ def test_login(driver):
 
     page.wait.until(EC.url_contains("secure"))  # Wait until the URL contains "secure"
 
-    #actual_title = driver.title.lower()
     logged_in_url = driver.current_url.lower()
     assert "secure" in logged_in_url, f"Expected 'secure' in url, but got '{logged_in_url}'"
 
