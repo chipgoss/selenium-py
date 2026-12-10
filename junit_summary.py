@@ -28,3 +28,18 @@ print(f"Errors: {errors}")
 print(f"Skipped: {skipped}")
 print(f"Passed: {passed}")
 print(f"Pass Percentage: {pass_pct:.2f}%")
+
+# Get every testcase box from suite.
+testcases = suite.findall('testcase')
+
+# Loop through them, one at a time.
+for testcase in testcases:
+    # Get the name of the test.
+    test_name = testcase.attrib.get('name', 'Unknown Test')
+
+    # Check if it has a failure child.
+    failure = testcase.find('failure')
+
+    # Print the result based on what we found.
+    if failure is not None:
+        print(f"Test '{test_name}' FAILED with message: {failure.get('message', 'No message')}")
