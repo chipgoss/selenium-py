@@ -14,7 +14,7 @@ def driver():
     )
 
     if is_ci:
-        print("Detected CI environment: Forcing Headless Mode")
+        print("Detected CI environment: forcing headless mode")
         options.add_argument("--headless")
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
@@ -23,5 +23,6 @@ def driver():
         options.add_argument("--start-maximized")
 
     driver = webdriver.Chrome(options=options)
+    # hand driver to the test; the whole test runs HERE, then teardown below
     yield driver
     driver.quit()

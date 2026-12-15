@@ -6,8 +6,7 @@ This project is a minimal, clean example of Selenium test automation in Python.
 It demonstrates:
 - Page Object Model (POM) for maintainable code
 - Separate locators file for easy UI changes
-- Basic console reporting (PASS/FAIL with timestamps and details)
-- Automatic screenshots on failure
+- JUnit XML reporting through pytest
 - Allure reporting integration for rich test results
 - No heavy dependencies or reporting frameworks (KISS principle)
 
@@ -43,7 +42,7 @@ selenium-py/
 ### How to Run
 1. Install dependencies:
 ```bash
-pip install selenium webdriver-manager allure-pytest
+pip install selenium allure-pytest
 ```
 2. Run all tests:
 ```bash
