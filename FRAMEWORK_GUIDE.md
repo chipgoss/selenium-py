@@ -13,7 +13,7 @@
 
 ### 1.2 Install Required Packages
 ```bash
-pip install selenium pytest allure-pytest webdriver-manager
+pip install selenium pytest allure-pytest
 ```
 Or install from requirements.txt:
 ```bash
@@ -24,12 +24,11 @@ pip install -r requirements.txt
 selenium
 pytest
 allure-pytest
-webdriver-manager
 ```
 
 ### 1.3 Install Chrome Browser
 - Install Google Chrome (latest stable)
-- ChromeDriver is managed automatically via `webdriver-manager`
+- ChromeDriver is managed automatically by modern Selenium
 - For Jenkins/headless: Chrome must be installed on the agent machine
 
 ### 1.4 Project Folder Structure
@@ -307,7 +306,7 @@ post {
 | One locator file per page | Easy to find and update when UI changes |
 | Follow PEP 8 naming | Consistent, readable, professional |
 | Detect Jenkins via env var | Same code runs locally and in CI without changes |
-| Never hardcode waits | `time.sleep()` makes tests slow and brittle |
+| Prefer explicit waits | `time.sleep()` should only be used when a fixed delay is truly necessary |
 
 ---
 

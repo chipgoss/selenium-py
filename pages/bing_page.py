@@ -4,7 +4,7 @@ from selenium.webdriver.common.by import By
 
 from selenium.webdriver.support.wait import WebDriverWait
 
-from locators.bing_locators import BingLocators   # ← fixed import
+from locators.bing_locators import BingLocators
 
 class BingPage:
     def __init__(self, driver):
@@ -23,15 +23,10 @@ class BingPage:
     def is_title_matches(self):
         actual_title = self.get_title().strip()
         expected = "Search - Microsoft Bing"
-        return expected in actual_title   # more flexible check
+        return expected in actual_title
 
     def search(self, term):
-        #box = self.driver.find_element(By.ID, BingLocators.SEARCH_BOX)
-
         box = self.wait.until(EC.element_to_be_clickable((By.ID, self.SEARCH_BOX)))
-
         box.clear()
         box.send_keys(term)
         box.submit()
-        #time.sleep(11)
-

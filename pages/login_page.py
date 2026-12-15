@@ -1,12 +1,12 @@
 
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
-from locators.login_locators import LoginLocators   # ← fixed import
+from locators.login_locators import LoginLocators
 
 class LoginPage:
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 10)  # ← add this
+        self.wait = WebDriverWait(driver, 10)
         self.URL = "https://the-internet.herokuapp.com/login"
         self.PAGE_TITLE = LoginLocators.PAGE_TITLE
         self.USERNAME = LoginLocators.USERNAME
@@ -22,7 +22,7 @@ class LoginPage:
     def is_title_matches(self):
         actual_title = self.get_title().strip()
         expected = self.PAGE_TITLE
-        return expected in actual_title   # more flexible check
+        return expected in actual_title
 
     def enter_user(self, username):
         user = self.wait.until(EC.element_to_be_clickable(self.USERNAME))
@@ -36,6 +36,5 @@ class LoginPage:
 
     def click_submit(self):
         self.wait.until(EC.element_to_be_clickable(self.SUBMIT_BUTTON)).click()
-
 
 

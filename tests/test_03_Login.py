@@ -8,9 +8,9 @@ def test_login(driver):
 
     assert page.is_title_matches(), "Title does not match on homepage!"
 
-    #Steps
-    page.enter_user("tomsmith")  # ← missing
-    page.enter_pass("SuperSecretPassword!")  # ← missing
+    # Enter credentials and submit the login form.
+    page.enter_user("tomsmith")
+    page.enter_pass("SuperSecretPassword!")
     page.click_submit()
 
     page.wait.until(EC.url_contains("secure"))  # Wait until the URL contains "secure"
@@ -19,5 +19,4 @@ def test_login(driver):
     assert "secure" in logged_in_url, f"Expected 'secure' in url, but got '{logged_in_url}'"
 
     print("Test passed successfully!")
-
 
