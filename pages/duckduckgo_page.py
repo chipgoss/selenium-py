@@ -1,12 +1,14 @@
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.wait import WebDriverWait
 
 from locators.duckduckgo_locators import DuckDuckGoLocators
 
 class DuckDuckGoPage:
     def __init__(self, driver):
         self.driver = driver
+        self.wait = WebDriverWait(driver, 10)
         self.URL = "https://duckduckgo.com/"
         self.PAGE_TITLE = DuckDuckGoLocators.PAGE_TITLE
 
