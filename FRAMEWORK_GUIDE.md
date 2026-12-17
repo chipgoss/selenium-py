@@ -207,7 +207,7 @@ def test_login(driver):
     page.enter_pass("SuperSecretPassword!")
     page.click_submit()
 
-    time.sleep(3)
+page.wait.until(EC.url_contains("secure"))  # Wait until the URL contains "secure"
 
     logged_in_url = driver.current_url.lower()
     assert "secure" in logged_in_url, f"Login failed. URL: {logged_in_url}"
