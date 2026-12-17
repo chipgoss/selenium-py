@@ -1,6 +1,5 @@
 
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
 
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -26,7 +25,7 @@ class BingPage:
         return expected in actual_title
 
     def search(self, term):
-        box = self.wait.until(EC.element_to_be_clickable((By.ID, self.SEARCH_BOX)))
+        box = self.wait.until(EC.element_to_be_clickable(self.SEARCH_BOX))
         box.clear()
         box.send_keys(term)
         box.submit()

@@ -42,7 +42,7 @@ selenium-py/
 ### How to Run
 1. Install dependencies:
 ```bash
-pip install selenium allure-pytest
+pip install selenium pytest allure-pytest
 ```
 2. Run all tests:
 ```bash
