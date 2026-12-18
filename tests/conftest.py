@@ -24,5 +24,5 @@ def driver():
 
     driver = webdriver.Chrome(options=options)
     # hand driver to the test; the whole test runs HERE, then teardown below
-    yield driver
+    yield driver #Here we yield the driver to the test function, allowing it to use the driver for its operations.
     driver.quit()
