@@ -37,9 +37,12 @@ for testcase in testcases:
     # Get the name of the test.
     test_name = testcase.attrib.get('name', 'Unknown Test')
 
-    # Check if it has a failure child.
+    # Check if it has a failure or error child.
     failure = testcase.find('failure')
+    error = testcase.find('error')
 
     # Print the result based on what we found.
     if failure is not None:
         print(f"Test '{test_name}' FAILED with message: {failure.get('message', 'No message')}")
+    elif error is not None:
+        print(f"Test '{test_name}' ERRORED with message: {error.get('message', 'No message')}")
