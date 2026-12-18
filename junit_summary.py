@@ -21,13 +21,15 @@ ran = total_tests - skipped
 passed = total_tests - failures - errors - skipped
 pass_pct = (passed / ran) * 100 if ran > 0 else 0
 
-# Print a small summary.
-print(f"Total tests: {total_tests}")
-print(f"Failed tests: {failures}")
-print(f"Errors: {errors}")
-print(f"Skipped: {skipped}")
-print(f"Passed: {passed}")
-print(f"Pass Percentage: {pass_pct:.2f}%")
+# Print a small summary in a markdown table.
+print("| Metric | Count |")
+print("|--------|-------|")
+print(f"| Total tests | {total_tests} |")
+print(f"| Failed tests | {failures} |")
+print(f"| Errors | {errors} |")
+print(f"| Skipped | {skipped} |")
+print(f"| Passed | {passed} |")
+print(f"| Pass Percentage | {pass_pct:.2f}% |")
 
 # Get every testcase box from suite.
 testcases = suite.findall('testcase')
