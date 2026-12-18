@@ -34,17 +34,29 @@ print(f"| Pass Percentage | {pass_pct:.2f}% |")
 # Get every testcase box from suite.
 testcases = suite.findall('testcase')
 
+#Print each test result as a markdown table row.
+print()
+print("| Test | Status |")
+print("|--------|-------|")
+
+
+
 # Loop through them, one at a time.
 for testcase in testcases:
+    status = "PASSED"
     # Get the name of the test.
     test_name = testcase.attrib.get('name', 'Unknown Test')
 
-    # Check if it has a failure or error child.
+    # Check if it has a failure error skipped child.
     failure = testcase.find('failure')
     error = testcase.find('error')
+    skipped = testcase.find('skipped')
 
     # Print the result based on what we found.
     if failure is not None:
-        print(f"Test '{test_name}' FAILED with message: {failure.get('message', 'No message')}")
+        status = "FAILED"
     elif error is not None:
-        print(f"Test '{test_name}' ERRORED with message: {error.get('message', 'No message')}")
+        status = "ERROR"
+    elif skipped is not None:
+        status = "SKIPPED"
+    print(f"| {test_name} | {status} |")
