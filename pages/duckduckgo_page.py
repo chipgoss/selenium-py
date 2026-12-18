@@ -1,5 +1,5 @@
 
-from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -7,6 +7,7 @@ from locators.duckduckgo_locators import DuckDuckGoLocators
 
 class DuckDuckGoPage:
     def __init__(self, driver):
+        self.SEARCH_BOX = DuckDuckGoLocators.SEARCH_BOX
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
         self.URL = "https://duckduckgo.com/"
@@ -24,7 +25,7 @@ class DuckDuckGoPage:
         return expected in actual_title
 
     def search(self, term):
-        box = self.driver.find_element(By.NAME, "q")
+        box = self.wait.until(EC.element_to_be_clickable(self.SEARCH_BOX))
         box.clear()
         box.send_keys(term)
         box.send_keys(Keys.RETURN)
