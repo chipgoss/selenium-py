@@ -10,3 +10,6 @@ class FakeRobot:
 
     def get_battery_level(self):
         return self.battery_level
+
+    def drive(self):
+        self.battery_level -= 10
