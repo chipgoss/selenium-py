@@ -13,3 +13,4 @@ class FakeRobot:
 
     def drive(self):
         self.battery_level -= 10
+        self.battery_level = max(self.battery_level, 0)  # Ensure battery doesn't go below 0
