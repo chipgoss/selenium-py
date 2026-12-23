@@ -14,3 +14,11 @@ def test_battery_never_goes_below_zero():
     for _ in range(11):  # drive 11 times, which would drain 110 battery
         robot.drive()
     assert robot.get_battery_level() == 0, "Battery level should never go below 0%"
+
+#Make a robot, drive it twice, then charge it, and check the battery is back to exactly 100.
+def test_charge_fills_battery():
+    robot = FakeRobot()
+    for _ in range(2):  # drive twice
+        robot.drive()  # drain some battery
+    robot.charge()  # simulate charging
+    assert robot.get_battery_level() == 100, "Battery level should be full after charging"
