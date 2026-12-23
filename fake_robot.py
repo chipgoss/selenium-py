@@ -4,6 +4,7 @@ class FakeRobot:
         self.name = "Fake Robot"
         self.version = "1.0"
         self.battery_level = 100
+        self.ready_checks = 0
 
     def greet(self):
         return f"Hello, I am {self.name} version {self.version}."
@@ -17,3 +18,7 @@ class FakeRobot:
 
     def charge(self):
         self.battery_level = 100  # Simulate charging to full battery
+
+    def is_ready(self):
+        self.ready_checks += 1
+        return self.ready_checks >= 3  # Simulate that the robot becomes ready after 3 checks

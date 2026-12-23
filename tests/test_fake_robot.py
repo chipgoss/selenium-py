@@ -22,3 +22,13 @@ def test_charge_fills_battery():
         robot.drive()  # drain some battery
     robot.charge()  # simulate charging
     assert robot.get_battery_level() == 100, "Battery level should be full after charging"
+
+#The test goes like this. Make a robot. Keep asking is_ready, up to ten tries. Stop as soon as it says yes. Then check it actually became ready.
+def test_robot_becomes_ready():
+    robot = FakeRobot()
+    ready = False
+    for _ in range(10):  # try up to 10 times
+        if robot.is_ready():
+            ready = True
+            break
+    assert ready, "Robot should become ready within 10 tries"
