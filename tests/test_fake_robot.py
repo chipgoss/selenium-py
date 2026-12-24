@@ -1,4 +1,5 @@
 from fake_robot import FakeRobot
+import time
 
 def test_battery_starts_full():
     robot = FakeRobot()
@@ -32,3 +33,14 @@ def test_robot_becomes_ready():
             ready = True
             break
     assert ready, "Robot should become ready within 10 tries"
+
+def test_polling():
+    robot = FakeRobot()
+    deadline = time.time() + 5
+    ready = False
+    while time.time() < deadline:
+        if robot.is_ready():
+            ready = True
+            break
+        time.sleep(0.5)
+    assert ready, "Robot did not become ready within the deadline"
